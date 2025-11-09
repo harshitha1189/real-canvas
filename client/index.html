@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborative Canvas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Drawing App</h1>
+            <div class="canvas-title">
+                <input type="text" id="canvasName" value="Untitled Canvas" />
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar left-sidebar">
+                <div class="tools-section">
+                    <button class="tool-item active" data-tool="brush" data-tooltip="Brush" aria-label="Brush" aria-pressed="true" role="button">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9.06 2.57c-2.17 2.17-2.17 5.7 0 7.87l4.94 4.94c2.17 2.17 5.7 2.17 7.87 0 2.17-2.17 2.17-5.7 0-7.87L16.93 2.57c-2.17-2.17-5.7-2.17-7.87 0z"/>
+                            <path d="M3 21l8-8"/>
+                        </svg>
+                        <span class="tool-label">Brush</span>
+                    </button>
+                    <button class="tool-item" data-tool="fill" data-tooltip="Fill" aria-label="Fill" aria-pressed="false" role="button">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 11H5m14 0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2m14 0V9a2 2 0 0 0-2-2M5 11V9a2 2 0 0 1 2-2m0 0V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 7h10"/>
+                        </svg>
+                        <span class="tool-label">Fill</span>
+                    </button>
+                    <button class="tool-item" data-tool="rectangle" data-tooltip="Rectangle" aria-label="Rectangle" aria-pressed="false" role="button">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        </svg>
+                        <span class="tool-label">Rectangle</span>
+                    </button>
+                    <button class="tool-item" data-tool="circle" data-tooltip="Circle" aria-label="Circle" aria-pressed="false" role="button">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                        </svg>
+                        <span class="tool-label">Circle</span>
+                    </button>
+                    <button class="tool-item" data-tool="eraser" data-tooltip="Eraser" aria-label="Eraser" aria-pressed="false" role="button">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/>
+                            <path d="M9 9l6 6M15 9l-6 6"/>
+                        </svg>
+                        <span class="tool-label">Eraser</span>
+                    </button>
+                    <button class="tool-item" data-tool="color" data-tooltip="Color Picker" aria-label="Color Picker" aria-pressed="false" role="button">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+                            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+                            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+                            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c.55 0 1-.45 1-1v-4H8c-.55 0-1-.45-1-1s.45-1 1-1h5V8c0-.55.45-1 1-1s1 .45 1 1v2h2c.55 0 1 .45 1 1s-.45 1-1 1h-2v2c0 .55.45 1 1 1s1-.45 1-1v-2.59c1.93-1.54 3.2-3.87 3.2-6.41 0-5.52-4.48-10-10-10z"/>
+                        </svg>
+                        <span class="tool-label">Color</span>
+                    </button>
+                </div>
+
+                <div class="stroke-width-section">
+                    <label for="strokeWidth">Stroke Width</label>
+                    <input type="range" id="strokeWidth" min="1" max="50" value="12" />
+                    <span id="strokeWidthValue">12px</span>
+                </div>
+
+                <div class="color-picker-section" id="colorPickerSection" style="display: none;">
+                    <input type="color" id="colorPicker" value="#2563eb" />
+                </div>
+            </aside>
+
+            <main class="canvas-container">
+                <div class="canvas-controls">
+                    <button id="undoBtn" class="control-btn" title="Undo">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 7v6h6"/>
+                            <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+                        </svg>
+                    </button>
+                    <button id="redoBtn" class="control-btn" title="Redo">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 7v6h-6"/>
+                            <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/>
+                        </svg>
+                    </button>
+                    <button id="clearBtn" class="control-btn" title="Clear Canvas">Clear Canvas</button>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="drawingCanvas"></canvas>
+                    <canvas id="cursorCanvas"></canvas>
+                    <div id="emptyState" class="empty-state">
+                        <h2>Start Drawing</h2>
+                        <p>This is your collaborative canvas. Select a tool from the left to begin.</p>
+                        <button id="clearCanvasBtn" class="clear-btn">Clear Canvas</button>
+                    </div>
+                </div>
+            </main>
+
+            <aside class="sidebar right-sidebar">
+                <h2 class="users-header">Online Users (<span id="userCount">0</span>)</h2>
+                <div id="usersList" class="users-list"></div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
+
